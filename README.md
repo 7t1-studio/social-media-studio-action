@@ -29,7 +29,7 @@ jobs:
   announce:
     runs-on: ubuntu-latest
     steps:
-      - uses: 7t1-studio/social-media-studio-action@v1
+      - uses: 7t1-studio/social-media-studio-action@v1.0.0
         with:
           api-key: ${{ secrets.SOCIAL_MEDIA_STUDIO_API_KEY }}
           platform: LINKEDIN
@@ -41,7 +41,7 @@ jobs:
 Schedule a post instead of publishing it at once, and add a first comment:
 
 ```yaml
-      - uses: 7t1-studio/social-media-studio-action@v1
+      - uses: 7t1-studio/social-media-studio-action@v1.0.0
         with:
           api-key: ${{ secrets.SOCIAL_MEDIA_STUDIO_API_KEY }}
           platform: TWITTER
@@ -57,7 +57,7 @@ To post to several platforms, add one step per platform, or use a matrix:
       matrix:
         platform: [LINKEDIN, TWITTER, BLUESKY, MASTODON]
     steps:
-      - uses: 7t1-studio/social-media-studio-action@v1
+      - uses: 7t1-studio/social-media-studio-action@v1.0.0
         with:
           api-key: ${{ secrets.SOCIAL_MEDIA_STUDIO_API_KEY }}
           platform: ${{ matrix.platform }}
