@@ -1,0 +1,60 @@
+name: Social media studio post
+description: Publish or schedule a social media post (X, LinkedIn, Instagram, Facebook, Bluesky and more) with Social media studio.
+author: Social media studio
+branding:
+  icon: send
+  color: gray-dark
+
+inputs:
+  api-key:
+    description: Social media studio API key (sk_live_...). Store it as a repository secret.
+    required: true
+  platform:
+    description: >-
+      Target platform: TWITTER, LINKEDIN, LINKEDIN_PAGE, FACEBOOK, INSTAGRAM, THREADS,
+      BLUESKY, MASTODON, TIKTOK, YOUTUBE, PINTEREST, GOOGLE_MY_BUSINESS, WORDPRESS, DEV_TO,
+      DRIBBBLE, DISCORD or SLACK.
+    required: true
+  text:
+    description: The post text.
+    required: true
+  account-id:
+    description: >-
+      The account to post from (its accountId or id from GET /v1/accounts). Needed only when
+      the workspace has more than one account on the platform.
+    required: false
+  post-type:
+    description: TEXT, IMAGE, MULTIPLE_IMAGES, VIDEO, CAROUSEL, REEL or STORY.
+    required: false
+    default: TEXT
+  scheduled-at:
+    description: ISO 8601 time with a zone, such as 2026-12-20T09:00:00Z. Leave empty to publish now.
+    required: false
+  media-file-ids:
+    description: Comma-separated media library file IDs to attach.
+    required: false
+  first-comment:
+    description: A comment posted under the post right after it publishes, where the platform supports one.
+    required: false
+  meta-data:
+    description: Platform options as a JSON object, for example {"devToTitle":"Release 2.0"} for Dev.to.
+    required: false
+  tiktok:
+    description: TikTok options as a JSON object, for example {"privacyLevel":"PUBLIC_TO_EVERYONE"}. Required for TikTok posts.
+    required: false
+  api-url:
+    description: API base URL.
+    required: false
+    default: https://api.so-me.studio
+
+outputs:
+  post-id:
+    description: ID of the created post.
+  post-status:
+    description: Status of the post right after it was created.
+  warnings:
+    description: JSON array of warnings the API returned (empty when there were none).
+
+runs:
+  using: node24
+  main: dist/index.js

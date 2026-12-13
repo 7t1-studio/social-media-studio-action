@@ -1,0 +1,14 @@
+{
+  "name": "social-media-studio-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action that publishes or schedules a post with Social media studio.",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "node --test test/index.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
